@@ -1,0 +1,335 @@
+/* --- 1. CONFIGURACIÓN INICIAL & VARIABLES --- */
+:root {
+    --primary: #ff3366;
+    --secondary: #ff6b81;
+    --accent: #ffcc00;
+    --dark: #2c0e15;
+    --light: #fff5f7;
+    --glass: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --font-heading: 'Cinzel', serif;
+    --font-hand: 'Great Vibes', cursive;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #1a0509; /* Fondo oscuro romántico */
+    font-family: var(--font-body);
+    color: var(--light);
+    height: 100vh;
+    overflow: hidden; /* Controlado por JS */
+}
+
+/* --- 2. FONDO ANIMADO --- */
+.background-animation {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.gradient-sphere {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,51,102,0.4) 0%, rgba(0,0,0,0) 70%);
+    top: -100px; left: -100px;
+    animation: floatSphere 10s infinite ease-in-out;
+}
+
+.gradient-sphere.two {
+    top: auto; bottom: -150px; left: auto; right: -100px;
+    background: radial-gradient(circle, rgba(255,107,129,0.3) 0%, rgba(0,0,0,0) 70%);
+    animation: floatSphere 15s infinite ease-in-out reverse;
+}
+
+@keyframes floatSphere {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, 50px); }
+}
+
+/* Efecto lluvia de flores (generado por CSS) */
+#flower-rain {
+    position: absolute; width: 100%; height: 100%;
+}
+
+/* --- 3. SISTEMA DE ETAPAS (STAGES) --- */
+.stage {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    padding: 20px;
+}
+
+.stage.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+    z-index: 0;
+}
+
+.stage.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: scale(1);
+    z-index: 10;
+}
+
+/* --- 4. STAGE 1: LOCK SCREEN --- */
+.lock-container {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 30px;
+    border: 1px solid var(--glass-border);
+    max-width: 90%;
+}
+
+.lock-icon {
+    font-size: 3rem; margin-bottom: 20px; color: var(--secondary);
+}
+
+.lock-container h1 {
+    font-family: var(--font-heading); margin-bottom: 10px;
+}
+
+.passcode-area {
+    margin: 30px 0;
+    position: relative;
+}
+
+.passcode-dots {
+    display: flex; justify-content: center; gap: 15px;
+}
+
+.dot {
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    border: 2px solid var(--light);
+    transition: background 0.2s;
+}
+
+.dot.filled { background: var(--light); }
+
+#passcode-input {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0; cursor: pointer;
+}
+
+#error-msg {
+    color: var(--secondary); font-weight: bold; font-size: 0.9rem;
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* --- 5. STAGE 2: GAME --- */
+.game-header {
+    position: absolute; top: 40px; text-align: center; width: 100%; z-index: 20;
+}
+
+.score-board {
+    margin-top: 10px; font-weight: bold; background: var(--secondary);
+    padding: 5px 15px; border-radius: 20px; display: inline-block;
+}
+
+.game-area {
+    width: 100%; height: 100%;
+    position: relative;
+}
+
+.flower-decoration {
+    font-size: 10rem; opacity: 0.1;
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.heart-target {
+    position: absolute;
+    font-size: 2rem;
+    color: var(--primary);
+    cursor: pointer;
+    filter: drop-shadow(0 0 10px var(--primary));
+    transition: transform 0.2s;
+    animation: pulseHeart 1.5s infinite;
+}
+
+.heart-target:active { transform: scale(1.5); }
+
+@keyframes pulseHeart {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.success-message {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--dark);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    z-index: 30;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* --- 6. STAGE 3: CAROUSEL --- */
+.carousel-container {
+    width: 100%;
+    height: 60vh;
+    perspective: 1000px;
+    display: flex;
+    align-items: center;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    padding: 0 20px;
+}
+
+/* Ocultar barra scroll */
+.carousel-container::-webkit-scrollbar { display: none; }
+
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    padding: 0 50vw 0 20px; /* Espacio para centrar */
+}
+
+.carousel-card {
+    min-width: 80vw;
+    height: 55vh;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    scroll-snap-align: center;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-img {
+    height: 65%; width: 100%;
+}
+.card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+.card-text {
+    padding: 20px; text-align: center;
+}
+
+.final-card {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    justify-content: center;
+    align-items: center;
+}
+
+.card-content { text-align: center; }
+.pulse-icon { font-size: 4rem; margin-bottom: 20px; animation: pulseHeart 1s infinite; }
+
+.instruction-swipe {
+    position: absolute; bottom: 40px;
+    animation: bounce 2s infinite; opacity: 0.7;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* --- 7. STAGE 4: COLLAGE & FINAL --- */
+.final-stage {
+    display: block; /* Override flex */
+    overflow-y: auto; /* Allow scroll */
+    padding: 0;
+}
+
+.top-nav {
+    position: sticky; top: 0;
+    background: rgba(26, 5, 9, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 15px; text-align: center;
+    font-family: var(--font-heading);
+    z-index: 50; border-bottom: 1px solid var(--glass-border);
+}
+
+.content-scroll {
+    padding: 20px; padding-bottom: 100px;
+}
+
+.collage-header { text-align: center; margin: 30px 0; }
+.collage-header h1 { font-family: var(--font-heading); font-size: 2.5rem; color: var(--secondary); }
+
+.mosaic-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 50px;
+}
+
+.mosaic-item {
+    background-size: cover; background-position: center;
+    border-radius: 10px; height: 150px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.h-2 { grid-row: span 2; height: 310px; }
+.w-2 { grid-column: span 2; }
+
+.letter-container {
+    padding: 20px;
+}
+
+.letter-paper {
+    background: #fffcf5;
+    color: #333;
+    padding: 30px;
+    font-family: var(--font-body);
+    line-height: 1.6;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    position: relative;
+    transform: rotate(-1deg);
+}
+
+.letter-paper h2 { font-family: var(--font-hand); font-size: 2.5rem; color: var(--primary); }
+.signature { margin-top: 30px; font-family: var(--font-hand); font-size: 1.5rem; text-align: right; }
+
+/* Botones Generales */
+button.next-btn {
+    background: var(--light); color: var(--primary);
+    border: none; padding: 12px 30px;
+    border-radius: 50px; font-weight: bold; font-size: 1.1rem;
+    cursor: pointer; margin-top: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+button.next-btn.primary { background: white; color: var(--primary); }
+button.next-btn:active { transform: scale(0.95); }
+
+/* Confetti */
+#confetti-canvas {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 100;
+}

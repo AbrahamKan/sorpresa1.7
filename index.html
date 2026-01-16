@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Nuestro Aniversario</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="bg-music" src="cancion.mp3" loop></audio>
+
+    <div class="background-animation">
+        <div class="gradient-sphere"></div>
+        <div class="gradient-sphere two"></div>
+        <div id="flower-rain"></div>
+    </div>
+
+    <section id="stage-1" class="stage active">
+        <div class="lock-container">
+            <div class="lock-icon">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h1>Bienvenida, mi vida</h1>
+            <p>Para acceder a tu regalo, ingresa la fecha más importante de nuestras vidas (DDMMAA).</p>
+            
+            <div class="passcode-area">
+                <div class="passcode-dots">
+                    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+                <input type="tel" id="passcode-input" maxlength="6" placeholder="Ej: 140223" autocomplete="off">
+            </div>
+            
+            <p id="error-msg" class="hidden">Piénsalo bien ❤️</p>
+            <p>(Súbele el volumen a tu celular)</p>
+        </div>
+        
+    </section>
+
+    <section id="stage-2" class="stage hidden">
+        <div class="game-header">
+            <h2>Misión de Amor</h2>
+            <p>He escondido 5 corazones de cristal. Encuéntralos todos para continuar.</p>
+            <div class="score-board">
+                Encontrados: <span id="heart-count">0</span> / 5
+            </div>
+        </div>
+
+        <div class="game-area" id="game-area">
+            <div class="flower-decoration center-piece">🌸</div>
+        </div>
+
+        <div id="stage-2-success" class="success-message hidden">
+            <h3>¡Lo lograste!</h3>
+            <button class="next-btn" onclick="nextStage(3)">Continuar el viaje <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </section>
+
+    <section id="stage-3" class="stage hidden">
+        <div class="timeline-header">
+            <h2>Nuestra Historia</h2>
+            <p>Desliza para revivir nuestros momentos</p>
+        </div>
+
+        <div class="carousel-container">
+            <div class="carousel-track" id="track">
+                
+                <div class="carousel-card">
+                    <div class="card-img">
+                        <img src="img/inicio.jpeg" alt="Inicio">
+                    </div>
+                    <div class="card-text">
+                        <h3>El Comienzo</h3>
+                        <p>Nadie imaginaba que llegaríamos tan lejos, pero aquí seguimos, te amo.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-card">
+                    <div class="card-img">
+                        <img src="img/risas.jpeg" alt="Risas">
+                    </div>
+                    <div class="card-text">
+                        <h3>Tus Risas</h3>
+                        <p>Siempre que estoy contigo todo es felicidad, me encanta tu sonrisa y como te ries.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-card">
+                    <div class="card-img">
+                        <img src="img/apoyo.jpeg" alt="Apoyo">
+                    </div>
+                    <div class="card-text">
+                        <h3>Incondicional</h3>
+                        <p>Gracias por estar siempre presente, eres y siempre serás el amor de mi vida.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-card final-card">
+                    <div class="card-content">
+                        <i class="fa-solid fa-gift pulse-icon"></i>
+                        <h3>Lista para tu sorpresa</h3>
+                        <button class="next-btn primary" onclick="nextStage(4)">Abrir sorpresa Final</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="instruction-swipe">
+            <i class="fa-solid fa-hand-point-up"></i> Desliza hacia la izquierda
+        </div>
+    </section>
+
+    <section id="stage-4" class="stage hidden final-stage">
+        <nav class="top-nav">
+            <span>Aniversario ❤️</span>
+        </nav>
+
+        <div class="content-scroll">
+            <div class="collage-header">
+                <h1>Feliz Aniversario</h1>
+                <p>Eres mi todo, hoy y siempre.</p>
+            </div>
+
+            <div class="mosaic-gallery">
+                <div class="mosaic-item h-2" style="background-image: url('img/apoyo.jpeg')"></div>
+                <div class="mosaic-item w-2" style="background-image: url('img/1.jpeg')"></div>
+                <div class="mosaic-item" style="background-image: url('img/2.jpeg')"></div>
+                <div class="mosaic-item h-2" style="background-image: url('img/3.jpeg')"></div>
+                <div class="mosaic-item w-2" style="background-image: url('img/4.jpeg')"></div>
+                <div class="mosaic-item" style="background-image: url('img/5.jpeg')"></div>
+                <div class="mosaic-item h-2" style="background-image: url('img/6.jpeg')"></div>
+                <div class="mosaic-item w-2" style="background-image: url('img/7.jpeg')"></div>
+                <div class="mosaic-item" style="background-image: url('img/8.jpeg')"></div>
+                <div class="mosaic-item h-2" style="background-image: url('img/9.jpeg')"></div>
+                <div class="mosaic-item w-2" style="background-image: url('img/10.jpeg')"></div>
+                <div class="mosaic-item" style="background-image: url('img/11.jpeg')"></div>
+            </div>
+
+            <div class="letter-container">
+                <div class="letter-paper">
+                    <span class="date">18 de Enero, 2026</span> <h2>Mi Amor,</h2>
+                    <p>
+                        Eres el amor de mi vida y simpre lo serás, estoy muy agradecido por todo este tiempo que hemos pasado juntos, creeme cuando te digo que son los mejores que he tenido en mi vida.
+                        <br><br>
+                        Sé que no todo ha sido color de rosas y que hemos tenido problemas, pero nunca hemos dejado que nos sobrepase, estoy orgulloso de todo lo que hemos podido superar juntos y estoy seguro que podremos afrontar cualquier obstaculo que se nos venga.
+                        <br><br>
+                        Todo esto tiene un propósito: recordarte que eres la dueña de mi corazón y de mi futuro. Gracias por ser mi compañera de equipo, mi complemento y el amor de mi vida.
+                    </p>
+                    <p class="signature">Te amo infinitamente,<br>Tu novio que te ama.</p> <br>
+                    <p>pd: espero que te hayan gustado las flores, Feliz 1 año y  7 meses.</p>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+
+    <button id="music-control" onclick="toggleMusic()" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; background: rgba(0,0,0,0.5); border: none; color: white; border-radius: 50%; width: 40px; height: 40px;">
+    <i id="music-icon" class="fa-solid fa-music"></i>
+</button>
+</body>
+</html>
